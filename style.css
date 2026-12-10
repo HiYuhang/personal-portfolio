@@ -23,8 +23,8 @@ nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1.2rem 5%;
-    background: rgba(15,15,18,0.9);
+    padding: 1rem 5%;
+    background: rgba(15,15,18,0.95);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -32,21 +32,31 @@ nav {
 }
 
 .logo {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     font-weight: 700;
     color: var(--accent);
 }
 
-nav ul {
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+.nav-menu {
     display: flex;
     list-style: none;
-    gap: 2rem;
+    gap: 1.5rem;
 }
 
 nav a {
     color: var(--text);
     text-decoration: none;
     transition: color 0.3s;
+    font-size: 0.95rem;
 }
 
 nav a:hover {
@@ -54,17 +64,17 @@ nav a:hover {
 }
 
 #hero {
-    min-height: 90vh;
+    min-height: 80vh;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 2rem;
+    padding: 2rem 1rem;
     background: radial-gradient(circle at center, #1a1a1f 0%, #0f0f12 70%);
 }
 
 .hero-content h1 {
-    font-size: 3.5rem;
+    font-size: 2.8rem;
     margin-bottom: 1rem;
     background: linear-gradient(135deg, var(--accent), var(--accent2));
     -webkit-background-clip: text;
@@ -72,15 +82,15 @@ nav a:hover {
 }
 
 .subtitle {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
     color: var(--accent2);
     margin-bottom: 1rem;
 }
 
 .btn {
     display: inline-block;
-    margin-top: 2rem;
-    padding: 0.9rem 2.2rem;
+    margin-top: 1.5rem;
+    padding: 0.9rem 2rem;
     background: var(--accent);
     color: #fff;
     text-decoration: none;
@@ -95,29 +105,29 @@ nav a:hover {
 }
 
 section {
-    padding: 5rem 8%;
-    max-width: 1200px;
+    padding: 4rem 6%;
+    max-width: 1100px;
     margin: 0 auto;
 }
 
 h2 {
-    font-size: 2.5rem;
+    font-size: 2.2rem;
     text-align: center;
-    margin-bottom: 3rem;
+    margin-bottom: 2.5rem;
     color: var(--accent);
 }
 
 .gallery-intro {
     text-align: center;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     color: var(--accent2);
-    margin-bottom: 2.5rem;
+    margin-bottom: 2rem;
 }
 
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.2rem;
 }
 
 .gallery-item {
@@ -134,13 +144,13 @@ h2 {
 
 .gallery-item img {
     width: 100%;
-    height: 220px;
+    height: 200px;
     object-fit: cover;
     display: block;
 }
 
 .gallery-item p {
-    padding: 1rem;
+    padding: 0.9rem;
     text-align: center;
     color: var(--accent2);
     font-weight: 600;
@@ -148,36 +158,43 @@ h2 {
 
 .skills-grid, .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.2rem;
 }
 
 .skill-card, .project-card {
     background: var(--card);
-    padding: 2rem;
+    padding: 1.8rem;
     border-radius: 16px;
     border: 1px solid #2a2a30;
     transition: transform 0.3s, border-color 0.3s;
 }
 
 .skill-card:hover, .project-card:hover {
-    transform: translateY(-8px);
+    transform: translateY(-6px);
     border-color: var(--accent);
 }
 
 .skill-card h3, .project-card h3 {
     color: var(--accent2);
-    margin-bottom: 0.8rem;
+    margin-bottom: 0.7rem;
 }
 
 .contact-info {
     text-align: center;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
+    line-height: 1.8;
 }
 
-.contact-info a {
-    color: var(--accent);
-    text-decoration: none;
+.wechat-tip {
+    margin-top: 2rem;
+    padding: 1.2rem;
+    background: #1e1e24;
+    border-radius: 12px;
+    border-left: 4px solid var(--accent2);
+    text-align: center;
+    font-size: 0.95rem;
+    color: #ccc;
 }
 
 footer {
@@ -188,14 +205,31 @@ footer {
 }
 
 @media (max-width: 768px) {
-    .hero-content h1 {
-        font-size: 2.5rem;
+    .menu-toggle {
+        display: block;
     }
-    nav ul {
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(15,15,18,0.98);
+        flex-direction: column;
+        padding: 1rem;
         gap: 1rem;
-        flex-wrap: wrap;
+        text-align: center;
+    }
+    .nav-menu.active {
+        display: flex;
+    }
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+    section {
+        padding: 3rem 5%;
     }
     .gallery-item img {
-        height: 180px;
+        height: 170px;
     }
 }
